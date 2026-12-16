@@ -31,7 +31,7 @@ end
 
 local LOAD_TAG, TOP_TITLE, SUB_TITLE, MAIN_TITLE = "SYSTEM ONLINE", "D E V T A", "AURA HUB", "HAMZA"
 local WELCOME_TEXT = "Welcome, " .. tostring(localPlayer and localPlayer.Name or "Player")
-local LOAD_DURATION, ENGINE_BADGE = 6, "WORKING ENGINE"
+local LOAD_DURATION, ENGINE_BADGE = 6, "ITACHI SHARINGAN"
 local HUB_TITLE = "AURA HUB"
 local CREATOR_ROBLOX = "Hamzasaifi123321"
 local CREATOR_INSTA = "Hamza_bbu_001"
@@ -238,7 +238,6 @@ local function destroyCrownRig()
 	if crownModel then pcall(function() crownModel:Destroy() end) crownModel = nil end
 end
 
--- 10000x Detailed 3D Pulsar Aura (10 rings + orbiting satellites + energy beams + dual halo)
 local function buildPulsarRig()
 	destroyAuraRig()
 	if antiLagEnabled or not auraState.enabled or not localPlayer or not localPlayer.Character then return end
@@ -251,27 +250,27 @@ local function buildPulsarRig()
 	m.Parent = auraFolder
 	auraModel = m
 
-	local core = makeAuraPart("EventHorizonCore", Enum.PartType.Ball, Vector3.new(1.6, 1.6, 1.6), Color3.fromRGB(4, 1, 9), Enum.Material.SmoothPlastic, 0, m, 0.4)
-	local innerHalo = makeAuraPart("InnerPhotonHalo", Enum.PartType.Ball, Vector3.new(2.2, 2.2, 2.2), Color3.fromRGB(235, 95, 255), Enum.Material.Neon, 0.28, m, 0.3)
-	local outerHalo = makeAuraPart("OuterPulsarShell", Enum.PartType.Ball, Vector3.new(2.9, 2.9, 2.9), Color3.fromRGB(165, 38, 255), Enum.Material.Neon, 0.62, m, 0.2)
+	local core = makeAuraPart("EventHorizonCore", Enum.PartType.Ball, Vector3.new(2.2, 2.2, 2.2), Color3.fromRGB(4, 1, 10), Enum.Material.SmoothPlastic, 0, m, 0.45)
+	local innerHalo = makeAuraPart("InnerPhotonHalo", Enum.PartType.Ball, Vector3.new(3.1, 3.1, 3.1), Color3.fromRGB(235, 95, 255), Enum.Material.Neon, 0.30, m, 0.3)
+	local outerHalo = makeAuraPart("OuterPulsarShell", Enum.PartType.Ball, Vector3.new(4.1, 4.1, 4.1), Color3.fromRGB(165, 38, 255), Enum.Material.Neon, 0.64, m, 0.2)
 	local light = Instance.new("PointLight")
 	light.Color = Color3.fromRGB(225, 80, 255)
-	light.Range = 42
-	light.Brightness = 10
+	light.Range = 48
+	light.Brightness = 11
 	light.Shadows = false
 	light.Parent = core
 
 	local ringSpecs = {
-		{ r = 1, rad = 0.52, tiltX = 15, tiltZ = 0, dir = 1, count = 28 },
-		{ r = 2, rad = 0.70, tiltX = -25, tiltZ = 32, dir = -1, count = 28 },
-		{ r = 3, rad = 0.88, tiltX = 42, tiltZ = -22, dir = 1, count = 32 },
-		{ r = 4, rad = 1.06, tiltX = -48, tiltZ = 18, dir = -1, count = 32 },
-		{ r = 5, rad = 1.24, tiltX = 24, tiltZ = -48, dir = 1, count = 36 },
-		{ r = 6, rad = 1.42, tiltX = -62, tiltZ = 40, dir = -1, count = 36 },
-		{ r = 7, rad = 1.60, tiltX = 72, tiltZ = -35, dir = 1, count = 40 },
-		{ r = 8, rad = 1.78, tiltX = -18, tiltZ = 68, dir = -1, count = 40 },
-		{ r = 9, rad = 1.96, tiltX = 55, tiltZ = 75, dir = 1, count = 40 },
-		{ r = 10, rad = 2.14, tiltX = -80, tiltZ = -55, dir = -1, count = 44 },
+		{ r = 1, rad = 0.72, tiltX = 16, tiltZ = 0, dir = 1, count = 32 },
+		{ r = 2, rad = 0.96, tiltX = -26, tiltZ = 30, dir = -1, count = 32 },
+		{ r = 3, rad = 1.22, tiltX = 44, tiltZ = -22, dir = 1, count = 36 },
+		{ r = 4, rad = 1.48, tiltX = -50, tiltZ = 18, dir = -1, count = 36 },
+		{ r = 5, rad = 1.74, tiltX = 25, tiltZ = -48, dir = 1, count = 40 },
+		{ r = 6, rad = 2.00, tiltX = -62, tiltZ = 40, dir = -1, count = 40 },
+		{ r = 7, rad = 2.26, tiltX = 72, tiltZ = -35, dir = 1, count = 44 },
+		{ r = 8, rad = 2.52, tiltX = -18, tiltZ = 68, dir = -1, count = 44 },
+		{ r = 9, rad = 2.78, tiltX = 55, tiltZ = 75, dir = 1, count = 48 },
+		{ r = 10, rad = 3.04, tiltX = -80, tiltZ = -55, dir = -1, count = 48 },
 	}
 
 	local segs = {}
@@ -279,22 +278,22 @@ local function buildPulsarRig()
 		for i = 1, spec.count do
 			local ang = (i / spec.count) * math.pi * 2
 			local col = (i % 5 == 0) and Color3.fromRGB(255, 245, 255) or ((i % 2 == 0) and Color3.fromRGB(230, 70, 255) or Color3.fromRGB(145, 28, 255))
-			local seg = makeAuraPart("PulsarSeg_" .. spec.r .. "_" .. i, Enum.PartType.Block, Vector3.new(0.14, 0.14, 0.56), col, Enum.Material.Neon, 0.03, m, 0.25)
+			local seg = makeAuraPart("PulsarSeg_" .. spec.r .. "_" .. i, Enum.PartType.Block, Vector3.new(0.16, 0.16, 0.68), col, Enum.Material.Neon, 0.03, m, 0.25)
 			table.insert(segs, { part = seg, spec = spec, ang = ang })
 		end
 	end
 
 	local rays = {}
-	for k = 1, 16 do
-		local ang = (k / 16) * math.pi * 2
-		local ray = makeAuraPart("PulsarRay_" .. k, Enum.PartType.Block, Vector3.new(0.09, 0.09, 1.0), Color3.fromRGB(245, 130, 255), Enum.Material.Neon, 0.12, m, 0.25)
+	for k = 1, 18 do
+		local ang = (k / 18) * math.pi * 2
+		local ray = makeAuraPart("PulsarRay_" .. k, Enum.PartType.Block, Vector3.new(0.10, 0.10, 1.3), Color3.fromRGB(245, 130, 255), Enum.Material.Neon, 0.10, m, 0.25)
 		table.insert(rays, { part = ray, ang = ang, idx = k })
 	end
 
 	local satellites = {}
-	for sIdx = 1, 8 do
-		local sat = makeAuraPart("PulsarOrb_" .. sIdx, Enum.PartType.Ball, Vector3.new(0.24, 0.24, 0.24), (sIdx % 2 == 0) and Color3.fromRGB(255, 235, 255) or Color3.fromRGB(210, 65, 255), Enum.Material.Neon, 0, m, 0.4)
-		table.insert(satellites, { part = sat, phase = (sIdx / 8) * math.pi * 2, idx = sIdx })
+	for sIdx = 1, 10 do
+		local sat = makeAuraPart("PulsarOrb_" .. sIdx, Enum.PartType.Ball, Vector3.new(0.30, 0.30, 0.30), (sIdx % 2 == 0) and Color3.fromRGB(255, 235, 255) or Color3.fromRGB(210, 65, 255), Enum.Material.Neon, 0, m, 0.4)
+		table.insert(satellites, { part = sat, phase = (sIdx / 10) * math.pi * 2, idx = sIdx })
 	end
 
 	auraConn = RunService.RenderStepped:Connect(function()
@@ -302,17 +301,17 @@ local function buildPulsarRig()
 		local root = localPlayer.Character:FindFirstChild("HumanoidRootPart")
 		if not root then return end
 		local t = os.clock()
-		local sc = math.clamp(auraState.auraSize * 0.72, 1.4, 11.5)
-		local pulse = 1 + (math.max(0, math.sin(t * auraState.heartbeat * 1.65)) ^ 5) * 0.48
+		local sc = math.clamp(auraState.auraSize * 1.15, 2.2, 15.0)
+		local pulse = 1 + (math.max(0, math.sin(t * auraState.heartbeat * 1.65)) ^ 5) * 0.46
 		local dist = math.clamp(auraState.distance, 2, 20)
 		local head = localPlayer.Character:FindFirstChild("Head")
-		local anchor = (auraState.positionMode == "HEAD") and ((head and head.CFrame or (root.CFrame * CFrame.new(0, 2.2, 0))) * CFrame.new(0, 1.2 + (dist - 2) * 0.4, 0)) or (root.CFrame * CFrame.new(0, 1.7, 1.6 + (dist - 2) * 0.42))
+		local anchor = (auraState.positionMode == "HEAD") and ((head and head.CFrame or (root.CFrame * CFrame.new(0, 2.2, 0))) * CFrame.new(0, 1.5 + (dist - 2) * 0.45, 0)) or (root.CFrame * CFrame.new(0, 2.0, 2.2 + (dist - 2) * 0.45))
 
-		core.Size = Vector3.new(0.66 * sc * pulse, 0.66 * sc * pulse, 0.66 * sc * pulse)
+		core.Size = Vector3.new(0.68 * sc * pulse, 0.68 * sc * pulse, 0.68 * sc * pulse)
 		core.CFrame = CFrame.new(anchor.Position)
-		innerHalo.Size = Vector3.new(1.22 * sc * pulse, 1.22 * sc * pulse, 1.22 * sc * pulse)
+		innerHalo.Size = Vector3.new(1.24 * sc * pulse, 1.24 * sc * pulse, 1.24 * sc * pulse)
 		innerHalo.CFrame = CFrame.new(anchor.Position)
-		outerHalo.Size = Vector3.new(1.70 * sc * (0.94 + pulse * 0.12), 1.70 * sc * (0.94 + pulse * 0.12), 1.70 * sc * (0.94 + pulse * 0.12))
+		outerHalo.Size = Vector3.new(1.72 * sc * (0.94 + pulse * 0.12), 1.72 * sc * (0.94 + pulse * 0.12), 1.72 * sc * (0.94 + pulse * 0.12))
 		outerHalo.CFrame = CFrame.new(anchor.Position)
 
 		local spd = auraState.orbitalSpeed * 0.58
@@ -321,32 +320,31 @@ local function buildPulsarRig()
 			local rot = anchor * CFrame.Angles(math.rad(s.spec.tiltX + t * 88 * spd * s.spec.dir), math.rad(t * 118 * spd * s.spec.dir), math.rad(s.spec.tiltZ))
 			local wp = rot:PointToWorldSpace(Vector3.new(math.cos(s.ang) * rNow, math.sin(s.ang) * rNow, 0))
 			local tp = rot:PointToWorldSpace(Vector3.new(math.cos(s.ang) * rNow, math.sin(s.ang) * rNow, 0) + Vector3.new(-math.sin(s.ang), math.cos(s.ang), 0) * 0.25)
-			s.part.Size = Vector3.new(0.14 * math.clamp(sc * 0.46, 0.7, 2.3), 0.14 * math.clamp(sc * 0.46, 0.7, 2.3), 0.56 * math.clamp(sc * 0.58, 0.85, 3.0))
+			s.part.Size = Vector3.new(0.16 * math.clamp(sc * 0.45, 0.8, 2.5), 0.16 * math.clamp(sc * 0.45, 0.8, 2.5), 0.68 * math.clamp(sc * 0.55, 0.9, 3.2))
 			s.part.CFrame = CFrame.lookAt(wp, tp)
 		end
 
 		for _, ry in ipairs(rays) do
 			local wave = 0.75 + 0.35 * math.sin(t * 5.5 + ry.idx)
-			local rDist = (1.45 + 0.55 * wave) * sc * pulse
-			local rotR = anchor * CFrame.Angles(math.rad(t * 68 * spd), math.rad(-t * 92 * spd), math.rad(ry.idx * 22.5))
-			local pStart = rotR:PointToWorldSpace(Vector3.new(math.cos(ry.ang) * (0.58 * sc), math.sin(ry.ang) * (0.58 * sc), 0))
+			local rDist = (1.85 + 0.65 * wave) * sc * pulse
+			local rotR = anchor * CFrame.Angles(math.rad(t * 68 * spd), math.rad(-t * 92 * spd), math.rad(ry.idx * 20))
+			local pStart = rotR:PointToWorldSpace(Vector3.new(math.cos(ry.ang) * (0.65 * sc), math.sin(ry.ang) * (0.65 * sc), 0))
 			local pEnd = rotR:PointToWorldSpace(Vector3.new(math.cos(ry.ang) * rDist, math.sin(ry.ang) * rDist, 0))
-			ry.part.Size = Vector3.new(0.09 * math.clamp(sc * 0.46, 0.7, 2.1), 0.09 * math.clamp(sc * 0.46, 0.7, 2.1), math.max(0.28, (pEnd - pStart).Magnitude))
+			ry.part.Size = Vector3.new(0.10 * math.clamp(sc * 0.45, 0.8, 2.2), 0.10 * math.clamp(sc * 0.45, 0.8, 2.2), math.max(0.32, (pEnd - pStart).Magnitude))
 			ry.part.CFrame = CFrame.lookAt((pStart + pEnd) * 0.5, pEnd)
 		end
 
 		for _, st in ipairs(satellites) do
 			local angS = st.phase + t * 2.2 * spd * (st.idx % 2 == 0 and 1 or -1)
-			local radS = (1.85 + 0.25 * math.sin(t * 3 + st.idx)) * sc
-			local yS = math.cos(angS * 2 + st.idx) * 0.55 * sc
+			local radS = (2.35 + 0.32 * math.sin(t * 3 + st.idx)) * sc
+			local yS = math.cos(angS * 2 + st.idx) * 0.68 * sc
 			local posS = anchor.Position + Vector3.new(math.cos(angS) * radS, yS, math.sin(angS) * radS)
-			st.part.Size = Vector3.new(0.24 * math.clamp(sc * 0.5, 0.8, 2.2), 0.24 * math.clamp(sc * 0.5, 0.8, 2.2), 0.24 * math.clamp(sc * 0.5, 0.8, 2.2))
+			st.part.Size = Vector3.new(0.30 * math.clamp(sc * 0.48, 0.9, 2.4), 0.30 * math.clamp(sc * 0.48, 0.9, 2.4), 0.30 * math.clamp(sc * 0.48, 0.9, 2.4))
 			st.part.CFrame = CFrame.new(posS)
 		end
 	end)
 end
 
--- 10000x Detailed 3D Royal Crown (Lower band + upper rim + inner filigree + halo ring + 12 prongs + jewels + orb)
 local function buildCrownRig()
 	destroyCrownRig()
 	if antiLagEnabled or not auraState.crownEnabled or not localPlayer or not localPlayer.Character then return end
@@ -357,28 +355,29 @@ local function buildCrownRig()
 	m.Parent = crownFolder
 	crownModel = m
 
-	local orb = makeAuraPart("CrownOrb", Enum.PartType.Ball, Vector3.new(0.34, 0.34, 0.34), Color3.fromRGB(255, 224, 75), Enum.Material.Neon, 0, m, 1)
+	local orbBase = makeAuraPart("CrownOrbMount", Enum.PartType.Cylinder, Vector3.new(0.10, 0.26, 0.26), Color3.fromRGB(235, 175, 28), Enum.Material.Metal, 0, m, 1)
+	local orb = makeAuraPart("CrownOrb", Enum.PartType.Ball, Vector3.new(0.32, 0.32, 0.32), Color3.fromRGB(255, 224, 80), Enum.Material.Neon, 0, m, 1)
 	local gl = Instance.new("PointLight")
-	gl.Color = Color3.fromRGB(255, 215, 75)
-	gl.Range = 36
-	gl.Brightness = 9.5
+	gl.Color = Color3.fromRGB(255, 212, 72)
+	gl.Range = 34
+	gl.Brightness = 9
 	gl.Shadows = false
 	gl.Parent = orb
 
-	local lowerBand, upperBand, innerFiligree, haloRing, prongs, gems = {}, {}, {}, {}, {}, {}
+	local lowerBand, upperBand, innerFiligree, haloRing, prongs, prongTips, gemBezels, gems = {}, {}, {}, {}, {}, {}, {}, {}
 	local jewelPalette = {
-		Color3.fromRGB(255, 50, 80),
-		Color3.fromRGB(60, 245, 255),
-		Color3.fromRGB(255, 228, 65),
-		Color3.fromRGB(240, 80, 255),
+		Color3.fromRGB(235, 32, 62),
+		Color3.fromRGB(35, 215, 255),
+		Color3.fromRGB(255, 210, 45),
+		Color3.fromRGB(195, 55, 255),
 	}
 
-	for i = 1, 32 do
-		local ang = (i / 32) * math.pi * 2
-		local pLow = makeAuraPart("CrownLow_" .. i, Enum.PartType.Block, Vector3.new(0.17, 0.15, 0.24), Color3.fromRGB(255, 198, 38), Enum.Material.Metal, 0, m, 1)
-		local pUp = makeAuraPart("CrownUp_" .. i, Enum.PartType.Block, Vector3.new(0.15, 0.13, 0.22), Color3.fromRGB(255, 230, 102), Enum.Material.Neon, 0, m, 0.9)
-		local pIn = makeAuraPart("CrownInner_" .. i, Enum.PartType.Block, Vector3.new(0.11, 0.11, 0.17), Color3.fromRGB(255, 242, 155), Enum.Material.Neon, 0.08, m, 0.75)
-		local pHalo = makeAuraPart("CrownHalo_" .. i, Enum.PartType.Block, Vector3.new(0.09, 0.09, 0.18), Color3.fromRGB(255, 220, 90), Enum.Material.Neon, 0.15, m, 0.8)
+	for i = 1, 36 do
+		local ang = (i / 36) * math.pi * 2
+		local pLow = makeAuraPart("CrownLow_" .. i, Enum.PartType.Block, Vector3.new(0.15, 0.16, 0.22), Color3.fromRGB(235, 178, 32), Enum.Material.Metal, 0, m, 1)
+		local pUp = makeAuraPart("CrownUp_" .. i, Enum.PartType.Block, Vector3.new(0.13, 0.14, 0.20), Color3.fromRGB(255, 216, 65), Enum.Material.Metal, 0, m, 1)
+		local pIn = makeAuraPart("CrownInner_" .. i, Enum.PartType.Block, Vector3.new(0.09, 0.10, 0.15), Color3.fromRGB(210, 155, 28), Enum.Material.Metal, 0.05, m, 0.9)
+		local pHalo = makeAuraPart("CrownHalo_" .. i, Enum.PartType.Block, Vector3.new(0.08, 0.08, 0.16), Color3.fromRGB(255, 220, 95), Enum.Material.Neon, 0.12, m, 0.85)
 		table.insert(lowerBand, { part = pLow, ang = ang })
 		table.insert(upperBand, { part = pUp, ang = ang })
 		table.insert(innerFiligree, { part = pIn, ang = ang })
@@ -388,10 +387,16 @@ local function buildCrownRig()
 	for pIdx = 1, 12 do
 		local ang = (pIdx / 12) * math.pi * 2
 		local isTall = (pIdx % 2 == 1)
-		local spike = makeAuraPart("CrownProng_" .. pIdx, Enum.PartType.Block, Vector3.new(0.13, isTall and 0.54 or 0.34, 0.15), Color3.fromRGB(255, 212, 56), Enum.Material.Metal, 0, m, 1)
-		local gem = makeAuraPart("CrownGem_" .. pIdx, Enum.PartType.Ball, Vector3.new(0.19, 0.19, 0.19), jewelPalette[((pIdx - 1) % #jewelPalette) + 1], Enum.Material.Neon, 0, m, 0.6)
-		table.insert(prongs, { part = spike, ang = ang, isTall = isTall })
-		table.insert(gems, { part = gem, ang = ang, isTall = isTall })
+		local hMain = isTall and 0.36 or 0.22
+		local spike = makeAuraPart("CrownProng_" .. pIdx, Enum.PartType.Block, Vector3.new(0.12, hMain, 0.14), Color3.fromRGB(242, 188, 38), Enum.Material.Metal, 0, m, 1)
+		local tip = makeAuraPart("CrownTip_" .. pIdx, Enum.PartType.Block, Vector3.new(0.07, 0.18, 0.08), Color3.fromRGB(255, 226, 85), Enum.Material.Metal, 0, m, 1)
+		local gemCol = jewelPalette[((pIdx - 1) % #jewelPalette) + 1]
+		local bezel = makeAuraPart("CrownBezel_" .. pIdx, Enum.PartType.Cylinder, Vector3.new(0.08, 0.20, 0.20), Color3.fromRGB(225, 168, 28), Enum.Material.Metal, 0, m, 1)
+		local gem = makeAuraPart("CrownGem_" .. pIdx, Enum.PartType.Ball, Vector3.new(0.15, 0.15, 0.15), gemCol, Enum.Material.Neon, 0, m, 0.65)
+		table.insert(prongs, { part = spike, ang = ang, isTall = isTall, hMain = hMain })
+		table.insert(prongTips, { part = tip, ang = ang, isTall = isTall, hMain = hMain })
+		table.insert(gemBezels, { part = bezel, ang = ang })
+		table.insert(gems, { part = gem, ang = ang })
 	end
 
 	crownConn = RunService.RenderStepped:Connect(function()
@@ -399,50 +404,63 @@ local function buildCrownRig()
 		local head = localPlayer.Character:FindFirstChild("Head") or localPlayer.Character:FindFirstChild("HumanoidRootPart")
 		if not head then return end
 		local t = os.clock()
-		local sc = math.clamp(0.80 + auraState.crownSize * 0.11, 0.85, 2.5)
-		local hOff = 0.90 + (auraState.crownHeight - 2) * 0.14 + math.sin(t * 2.8) * 0.04
-		local baseCF = ((head.Name == "Head") and head.CFrame or (head.CFrame * CFrame.new(0, 2.4, 0))) * CFrame.new(0, hOff, 0) * CFrame.Angles(0, math.rad(t * 76 * (auraState.crownSpeed * 0.5)), 0)
-		local rad = 0.78 * sc
+		local sc = math.clamp(0.82 + auraState.crownSize * 0.10, 0.85, 2.4)
+		local hOff = 0.88 + (auraState.crownHeight - 2) * 0.14 + math.sin(t * 2.5) * 0.03
+		local baseCF = ((head.Name == "Head") and head.CFrame or (head.CFrame * CFrame.new(0, 2.4, 0))) * CFrame.new(0, hOff, 0) * CFrame.Angles(0, math.rad(t * 72 * (auraState.crownSpeed * 0.5)), 0)
+		local rad = 0.76 * sc
 
-		orb.Size = Vector3.new(0.34 * sc, 0.34 * sc, 0.34 * sc)
-		orb.CFrame = baseCF * CFrame.new(0, 0.62 * sc + math.sin(t * 4.5) * 0.05 * sc, 0)
+		orbBase.Size = Vector3.new(0.09 * sc, 0.24 * sc, 0.24 * sc)
+		orbBase.CFrame = baseCF * CFrame.new(0, 0.42 * sc, 0) * CFrame.Angles(0, 0, math.rad(90))
+		orb.Size = Vector3.new(0.32 * sc, 0.32 * sc, 0.32 * sc)
+		orb.CFrame = baseCF * CFrame.new(0, 0.60 * sc + math.sin(t * 4.2) * 0.04 * sc, 0)
 
 		for _, b in ipairs(lowerBand) do
 			local lp = Vector3.new(math.cos(b.ang) * rad, -0.09 * sc, math.sin(b.ang) * rad)
-			b.part.Size = Vector3.new(0.17 * sc, 0.15 * sc, 0.24 * sc)
+			b.part.Size = Vector3.new(0.15 * sc, 0.16 * sc, 0.22 * sc)
 			b.part.CFrame = CFrame.lookAt(baseCF:PointToWorldSpace(lp), baseCF:PointToWorldSpace(lp * 1.3))
 		end
 
 		for _, u in ipairs(upperBand) do
 			local up = Vector3.new(math.cos(u.ang) * (rad * 1.05), 0.08 * sc, math.sin(u.ang) * (rad * 1.05))
-			u.part.Size = Vector3.new(0.15 * sc, 0.13 * sc, 0.22 * sc)
+			u.part.Size = Vector3.new(0.13 * sc, 0.14 * sc, 0.20 * sc)
 			u.part.CFrame = CFrame.lookAt(baseCF:PointToWorldSpace(up), baseCF:PointToWorldSpace(up * 1.3))
 		end
 
 		for _, inf in ipairs(innerFiligree) do
-			local ip = Vector3.new(math.cos(inf.ang) * (rad * 0.80), 0.18 * sc, math.sin(inf.ang) * (rad * 0.80))
-			inf.part.Size = Vector3.new(0.11 * sc, 0.11 * sc, 0.17 * sc)
+			local ip = Vector3.new(math.cos(inf.ang) * (rad * 0.84), 0.15 * sc, math.sin(inf.ang) * (rad * 0.84))
+			inf.part.Size = Vector3.new(0.09 * sc, 0.10 * sc, 0.15 * sc)
 			inf.part.CFrame = CFrame.lookAt(baseCF:PointToWorldSpace(ip), baseCF:PointToWorldSpace(ip * 1.3))
 		end
 
 		for _, hl in ipairs(haloRing) do
-			local hAng = hl.ang - t * 1.4
-			local hp = Vector3.new(math.cos(hAng) * (rad * 1.24), 0.74 * sc + math.sin(t * 3 + hl.ang) * 0.03 * sc, math.sin(hAng) * (rad * 1.24))
-			hl.part.Size = Vector3.new(0.09 * sc, 0.09 * sc, 0.18 * sc)
+			local hAng = hl.ang - t * 1.2
+			local hp = Vector3.new(math.cos(hAng) * (rad * 1.22), 0.72 * sc + math.sin(t * 2.8 + hl.ang) * 0.025 * sc, math.sin(hAng) * (rad * 1.22))
+			hl.part.Size = Vector3.new(0.08 * sc, 0.08 * sc, 0.16 * sc)
 			hl.part.CFrame = CFrame.lookAt(baseCF:PointToWorldSpace(hp), baseCF:PointToWorldSpace(hp + Vector3.new(-math.sin(hAng), 0, math.cos(hAng)) * 0.2))
 		end
 
-		for _, pr in ipairs(prongs) do
-			local hSpike = (pr.isTall and 0.54 or 0.34) * sc
+		for idx, pr in ipairs(prongs) do
+			local hSpike = pr.hMain * sc
 			local sp = Vector3.new(math.cos(pr.ang) * (rad * 1.03), (0.08 * sc) + (hSpike * 0.5), math.sin(pr.ang) * (rad * 1.03))
-			pr.part.Size = Vector3.new(0.13 * sc, hSpike, 0.15 * sc)
+			pr.part.Size = Vector3.new(0.12 * sc, hSpike, 0.14 * sc)
 			pr.part.CFrame = CFrame.lookAt(baseCF:PointToWorldSpace(sp), baseCF:PointToWorldSpace(sp * 1.3))
+
+			local pt = prongTips[idx]
+			local hTip = 0.18 * sc
+			local tpPos = Vector3.new(math.cos(pr.ang) * (rad * 1.02), (0.08 * sc) + hSpike + (hTip * 0.45), math.sin(pr.ang) * (rad * 1.02))
+			pt.part.Size = Vector3.new(0.065 * sc, hTip, 0.075 * sc)
+			pt.part.CFrame = CFrame.lookAt(baseCF:PointToWorldSpace(tpPos), baseCF:PointToWorldSpace(tpPos * 1.3))
 		end
 
-		for _, gm in ipairs(gems) do
-			local hGem = (gm.isTall and 0.67 or 0.46) * sc
-			local gp = Vector3.new(math.cos(gm.ang) * (rad * 1.06), hGem, math.sin(gm.ang) * (rad * 1.06))
-			gm.part.Size = Vector3.new(0.19 * sc, 0.19 * sc, 0.19 * sc)
+		for idx, bz in ipairs(gemBezels) do
+			local bp = Vector3.new(math.cos(bz.ang) * (rad * 1.08), 0.0, math.sin(bz.ang) * (rad * 1.08))
+			local outDir = Vector3.new(math.cos(bz.ang), 0, math.sin(bz.ang)).Unit
+			bz.part.Size = Vector3.new(0.08 * sc, 0.19 * sc, 0.19 * sc)
+			bz.part.CFrame = CFrame.lookAt(baseCF:PointToWorldSpace(bp), baseCF:PointToWorldSpace(bp) + baseCF:VectorToWorldSpace(outDir)) * CFrame.Angles(0, 0, math.rad(90))
+
+			local gm = gems[idx]
+			local gp = Vector3.new(math.cos(gm.ang) * (rad * 1.11), 0.0, math.sin(gm.ang) * (rad * 1.11))
+			gm.part.Size = Vector3.new(0.14 * sc, 0.14 * sc, 0.14 * sc)
 			gm.part.CFrame = CFrame.new(baseCF:PointToWorldSpace(gp))
 		end
 	end)
@@ -465,7 +483,7 @@ localPlayer.CharacterAdded:Connect(function()
 end)
 setAuraEnabled(auraState.enabled)
 setCrownEnabled(auraState.crownEnabled)
--- ===== AURA HUB V8 (PART 3/6) =====
+-- ===== AURA HUB V8 (PART 3/6 - ITACHI SHARINGAN EYE) =====
 local loadGui = make("ScreenGui", { Name = "AuraHubLoading", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = 1000002, Enabled = true }, parentGui)
 local loadRoot = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(7, 2, 4), BorderSizePixel = 0, Visible = true, ZIndex = 1 }, loadGui)
 make("UIGradient", { Rotation = 35, Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(5, 2, 4)), ColorSequenceKeypoint.new(0.42, Color3.fromRGB(44, 6, 16)), ColorSequenceKeypoint.new(0.80, Color3.fromRGB(115, 12, 26)), ColorSequenceKeypoint.new(1, Color3.fromRGB(178, 20, 38)) }) }, loadRoot)
@@ -502,12 +520,12 @@ do
 		local l = make("TextLabel", { Size = size, Position = pos, BackgroundTransparency = 1, Text = text, TextXAlignment = Enum.TextXAlignment.Left, Font = font, TextScaled = true, TextColor3 = color, ZIndex = 4 }, leftCol)
 		addTextConstraint(l, minS, maxS) return l
 	end
-	makeLoadLbl(UDim2.fromScale(0.96, 0.055), UDim2.fromScale(0, 0.01), "● " .. LOAD_TAG .. "  |  10000X 3D REACTOR + CROWN & PULSAR", Enum.Font.GothamBold, RED_GLOW, 10, 16)
+	makeLoadLbl(UDim2.fromScale(0.96, 0.055), UDim2.fromScale(0, 0.01), "● " .. LOAD_TAG .. "  |  ITACHI MANGEKYO + CROWN & PULSAR", Enum.Font.GothamBold, RED_GLOW, 10, 16)
 	makeLoadLbl(UDim2.fromScale(0.92, 0.095), UDim2.fromScale(0, 0.075), TOP_TITLE, Enum.Font.GothamBlack, RED_ACCENT, 15, 30)
 	makeLoadLbl(UDim2.fromScale(0.92, 0.085), UDim2.fromScale(0, 0.175), SUB_TITLE, Enum.Font.GothamBlack, RED_GLOW, 13, 26)
 	makeLoadLbl(UDim2.fromScale(1, 0.22), UDim2.fromScale(0, 0.27), MAIN_TITLE, Enum.Font.GothamBlack, Color3.fromRGB(250, 244, 247), 28, 78)
 	makeLoadLbl(UDim2.fromScale(0.96, 0.055), UDim2.fromScale(0, 0.515), WELCOME_TEXT, Enum.Font.GothamMedium, Color3.fromRGB(250, 244, 247), 11, 20)
-	statusSubLbl = makeLoadLbl(UDim2.fromScale(0.96, 0.045), UDim2.fromScale(0, 0.568), "CALIBRATING PULSAR CORES & ROYAL CROWN MATRICES...", Enum.Font.GothamBold, Color3.fromRGB(195, 165, 178), 9, 14)
+	statusSubLbl = makeLoadLbl(UDim2.fromScale(0.96, 0.045), UDim2.fromScale(0, 0.568), "AWAKENING ITACHI MANGEKYO SHARINGAN & GENJUTSU...", Enum.Font.GothamBold, Color3.fromRGB(195, 165, 178), 9, 14)
 	pctLbl = make("TextLabel", { Size = UDim2.fromScale(0.96, 0.055), Position = UDim2.fromScale(0, 0.618), BackgroundTransparency = 1, Text = ">>>>>>>>>>0<<<<<<<<<<", Font = Enum.Font.GothamBlack, TextScaled = true, TextColor3 = RED_GLOW, ZIndex = 4 }, leftCol)
 	addTextConstraint(pctLbl, 11, 18)
 	local barBg = make("Frame", { Size = UDim2.fromScale(0.96, 0.028), Position = UDim2.fromScale(0, 0.685), BackgroundColor3 = Color3.fromRGB(38, 8, 14), BorderSizePixel = 0, ZIndex = 4 }, leftCol)
@@ -525,27 +543,70 @@ do
 end
 
 do
-	local engineSquare = make("Frame", { Size = UDim2.fromScale(0.34, 0.62), Position = UDim2.fromScale(0.63, 0.19), BackgroundColor3 = Color3.fromRGB(6, 2, 4), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 3 }, loadRoot)
-	round(engineSquare, 14) stroke(engineSquare, RED_GLOW, 2.9, 0.05)
-	local scannerBar = make("Frame", { Size = UDim2.new(1, 0, 0, 4), Position = UDim2.fromScale(0, 0), BackgroundColor3 = Color3.fromRGB(255, 165, 175), BackgroundTransparency = 0.35, BorderSizePixel = 0, ZIndex = 9 }, engineSquare)
-	local engineRig = make("Frame", { Size = UDim2.fromScale(1, 0.74), Position = UDim2.fromScale(0, 0.01), BackgroundTransparency = 1, ZIndex = 4 }, engineSquare)
-	round(make("Frame", { Size = UDim2.fromScale(0.70, 0.078), Position = UDim2.fromScale(0.15, 0.055), BackgroundColor3 = RED_DARK, BorderSizePixel = 0, ZIndex = 6 }, engineRig), 6)
-	local engineBlock = make("Frame", { Size = UDim2.fromScale(0.68, 0.61), Position = UDim2.fromScale(0.16, 0.26), BackgroundColor3 = Color3.fromRGB(44, 48, 64), BorderSizePixel = 0, ZIndex = 5 }, engineRig)
-	round(engineBlock, 9) stroke(engineBlock, Color3.fromRGB(190, 198, 224), 1.8, 0.05)
+	local eyeSquare = make("Frame", { Size = UDim2.fromScale(0.34, 0.62), Position = UDim2.fromScale(0.63, 0.19), BackgroundColor3 = Color3.fromRGB(6, 2, 4), BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 3 }, loadRoot)
+	round(eyeSquare, 14) stroke(eyeSquare, RED_GLOW, 2.9, 0.05)
+	local scannerBar = make("Frame", { Size = UDim2.new(1, 0, 0, 3), Position = UDim2.fromScale(0, 0), BackgroundColor3 = Color3.fromRGB(255, 165, 175), BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 12 }, eyeSquare)
 
-	local pistons = {}
-	for pIdx, xPos in ipairs({ 0.065, 0.375, 0.685 }) do
-		local cyl = make("Frame", { Size = UDim2.fromScale(0.25, 0.58), Position = UDim2.fromScale(xPos, 0.095), BackgroundColor3 = Color3.fromRGB(5, 6, 9), BorderSizePixel = 0, ZIndex = 6 }, engineBlock)
-		round(cyl, 5)
-		local spark = make("Frame", { Size = UDim2.fromScale(0.55, 0.08), Position = UDim2.fromScale(0.225, 0.03), BackgroundColor3 = RED_GLOW, BorderSizePixel = 0, ZIndex = 7 }, cyl)
-		round(spark, 3)
-		local head = make("Frame", { Size = UDim2.fromScale(0.92, 0.25), Position = UDim2.fromScale(0.04, 0.13), BackgroundColor3 = Color3.fromRGB(252, 254, 255), BorderSizePixel = 0, ZIndex = 8 }, cyl)
-		round(head, 4)
-		table.insert(pistons, { head = head, spark = spark, phase = (pIdx - 1) * ((math.pi * 2) / 3) })
+	local eyeStage = make("Frame", { Size = UDim2.fromScale(1, 0.76), Position = UDim2.fromScale(0, 0.01), BackgroundTransparency = 1, ZIndex = 4 }, eyeSquare)
+
+	local outerLid = make("Frame", { Size = UDim2.new(0.88, 0, 0.56, 0), Position = UDim2.new(0.06, 0, 0.22, 0), BackgroundColor3 = Color3.fromRGB(238, 224, 228), BorderSizePixel = 0, ZIndex = 5 }, eyeStage)
+	round(outerLid, 999) stroke(outerLid, Color3.fromRGB(25, 8, 12), 2.6, 0.05)
+
+	local irisField = make("Frame", { Size = UDim2.new(0.76, 0, 0.80, 0), Position = UDim2.new(0.12, 0, 0.10, 0), BackgroundColor3 = Color3.fromRGB(178, 14, 28), BorderSizePixel = 0, ZIndex = 6 }, outerLid)
+	round(irisField, 999) stroke(irisField, Color3.fromRGB(45, 4, 10), 2.0, 0.1)
+	make("UIGradient", { Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(235, 35, 55)), ColorSequenceKeypoint.new(0.65, Color3.fromRGB(165, 10, 24)), ColorSequenceKeypoint.new(1, Color3.fromRGB(85, 4, 12)) }) }, irisField)
+
+	local mangekyoSpin = make("Frame", { Size = UDim2.fromScale(0.92, 0.92), Position = UDim2.fromScale(0.04, 0.04), BackgroundTransparency = 1, ZIndex = 7 }, irisField)
+
+	local mangekyoRing = make("Frame", { Size = UDim2.fromScale(0.74, 0.74), Position = UDim2.fromScale(0.13, 0.13), BackgroundTransparency = 1, ZIndex = 7 }, mangekyoSpin)
+	round(mangekyoRing, 999) stroke(mangekyoRing, Color3.fromRGB(12, 3, 6), 2.4, 0.1)
+
+	for bIdx = 1, 3 do
+		local baseDeg = (bIdx - 1) * 120
+		local rad = math.rad(baseDeg)
+
+		local arm = make("Frame", {
+			Size = UDim2.fromScale(0.15, 0.42),
+			Position = UDim2.new(0.5 + math.cos(rad) * 0.16, -5, 0.5 + math.sin(rad) * 0.16, -12),
+			Rotation = baseDeg + 90,
+			BackgroundColor3 = Color3.fromRGB(10, 2, 5),
+			BorderSizePixel = 0,
+			ZIndex = 8,
+		}, mangekyoSpin)
+		round(arm, 999)
+
+		local tipAng = math.rad(baseDeg + 34)
+		local bladeTip = make("Frame", {
+			Size = UDim2.fromScale(0.11, 0.24),
+			Position = UDim2.new(0.5 + math.cos(tipAng) * 0.30, -4, 0.5 + math.sin(tipAng) * 0.30, -6),
+			Rotation = baseDeg + 135,
+			BackgroundColor3 = Color3.fromRGB(10, 2, 5),
+			BorderSizePixel = 0,
+			ZIndex = 8,
+		}, mangekyoSpin)
+		round(bladeTip, 999)
+
+		local tomoe = make("Frame", {
+			Size = UDim2.fromScale(0.13, 0.13),
+			Position = UDim2.new(0.5 + math.cos(rad) * 0.34, -4, 0.5 + math.sin(rad) * 0.34, -4),
+			BackgroundColor3 = Color3.fromRGB(12, 3, 6),
+			BorderSizePixel = 0,
+			ZIndex = 9,
+		}, mangekyoSpin)
+		round(tomoe, 999) stroke(tomoe, RED_GLOW, 0.8, 0.45)
 	end
 
-	local telemetryLbl = make("TextLabel", { Size = UDim2.new(1, -16, 0.042, 0), Position = UDim2.new(0, 8, 0.794, 0), BackgroundTransparency = 1, Text = "RPM: 1400 | BOOST: 0.2 BAR", Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = Color3.fromRGB(250, 244, 247), ZIndex = 10 }, engineSquare)
-	local badgeLbl = make("TextLabel", { Size = UDim2.new(1, -12, 0.135, 0), Position = UDim2.new(0, 6, 0.842, 0), BackgroundColor3 = Color3.fromRGB(12, 4, 7), Text = ENGINE_BADGE, Font = Enum.Font.GothamBlack, TextScaled = true, TextColor3 = RED_GLOW, BorderSizePixel = 0, ZIndex = 10 }, engineSquare)
+	local pupil = make("Frame", { Size = UDim2.fromScale(0.27, 0.27), Position = UDim2.fromScale(0.365, 0.365), BackgroundColor3 = Color3.fromRGB(6, 2, 4), BorderSizePixel = 0, ZIndex = 10 }, irisField)
+	round(pupil, 999) stroke(pupil, RED_GLOW, 1.2, 0.35)
+
+	local eyeGlint = make("Frame", { Size = UDim2.fromScale(0.12, 0.12), Position = UDim2.fromScale(0.24, 0.22), BackgroundColor3 = Color3.fromRGB(255, 240, 245), BackgroundTransparency = 0.25, BorderSizePixel = 0, ZIndex = 11 }, irisField)
+	round(eyeGlint, 999)
+
+	local upperCrease = make("Frame", { Size = UDim2.new(0.84, 0, 0.012, 0), Position = UDim2.new(0.08, 0, 0.16, 0), BackgroundColor3 = Color3.fromRGB(25, 8, 12), BackgroundTransparency = 0.35, BorderSizePixel = 0, ZIndex = 6 }, eyeStage)
+	round(upperCrease, 999)
+
+	local telemetryLbl = make("TextLabel", { Size = UDim2.new(1, -16, 0.042, 0), Position = UDim2.new(0, 8, 0.794, 0), BackgroundTransparency = 1, Text = "MANGEKYO: 0% | AMATERASU: 10% | GENJUTSU", Font = Enum.Font.GothamBold, TextSize = 9, TextColor3 = Color3.fromRGB(250, 244, 247), ZIndex = 10 }, eyeSquare)
+	local badgeLbl = make("TextLabel", { Size = UDim2.new(1, -12, 0.135, 0), Position = UDim2.new(0, 6, 0.842, 0), BackgroundColor3 = Color3.fromRGB(12, 4, 7), Text = ENGINE_BADGE, Font = Enum.Font.GothamBlack, TextScaled = true, TextColor3 = RED_GLOW, BorderSizePixel = 0, ZIndex = 10 }, eyeSquare)
 	round(badgeLbl, 6) stroke(badgeLbl, RED_GLOW, 1.5, 0.08) addTextConstraint(badgeLbl, 9, 15)
 
 	local loadTween = TweenService:Create(loadFill, TweenInfo.new(LOAD_DURATION, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), { Size = UDim2.fromScale(1, 1) })
@@ -581,18 +642,19 @@ do
 			m.bar.Size = UDim2.new(m.wScale, 0, hScale, 0)
 			m.bar.Position = UDim2.new(m.xScale, 0, 1 - hScale, 0)
 		end
-		telemetryLbl.Text = "RPM: " .. tostring(math.floor(1400 + progress * 8600)) .. " | BOOST: " .. string.format("%.1f", 0.2 + progress * 2.8) .. " BAR"
-		for _, p in ipairs(pistons) do
-			local s = (math.sin(t * (21 + progress * 18) + p.phase) + 1) * 0.5
-			p.head.Position = UDim2.fromScale(0.04, 0.09 + s * 0.26)
-			p.spark.BackgroundTransparency = 0.12 + (1 - s) * 0.7
-		end
+
+		mangekyoSpin.Rotation = (t * (55 + progress * 145)) % 360
+		local eyePulse = 1 + math.sin(t * 5) * 0.03
+		pupil.Size = UDim2.fromScale(0.27 * eyePulse, 0.27 * eyePulse)
+		pupil.Position = UDim2.fromScale(0.5 - (0.135 * eyePulse), 0.5 - (0.135 * eyePulse))
+
+		telemetryLbl.Text = "MANGEKYO: " .. tostring(pctInt) .. "% | AMATERASU: " .. tostring(math.floor(10 + progress * 90)) .. "% | GENJUTSU"
 	end)
 
 	loadTween.Completed:Wait()
 	if loadConn then loadConn:Disconnect() end
 	pctLbl.Text = string.rep(">", 10) .. "100" .. string.rep("<", 10)
-	if statusSubLbl and statusSubLbl.Parent then statusSubLbl.Text = "10000X REACTOR & V8 ENGINE ONLINE — LAUNCHING AURA HUB" end
+	if statusSubLbl and statusSubLbl.Parent then statusSubLbl.Text = "ITACHI SHARINGAN AWAKENED — LAUNCHING AURA HUB" end
 	task.wait(0.2)
 end
 if loadGui then pcall(function() loadGui:Destroy() end) end
@@ -609,20 +671,19 @@ round(mainFrame, 14)
 local mainBorderStroke = stroke(mainFrame, GREEN_LIGHT, 2.4, 0.05)
 make("UISizeConstraint", { MinSize = Vector2.new(440, 300), MaxSize = Vector2.new(820, 560) }, mainFrame)
 
--- Slow live scrolling coding across black background
 local codeBgHolder = make("Frame", { Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0, 0), BackgroundColor3 = BG_DARK, BackgroundTransparency = 0.08, BorderSizePixel = 0, ClipsDescendants = true, ZIndex = 3 }, mainFrame)
 local codeLinesLbl = make("TextLabel", { Size = UDim2.new(1, -18, 2.6, 0), Position = UDim2.fromOffset(9, 0), BackgroundTransparency = 1, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, Font = Enum.Font.Code, TextSize = 12, TextColor3 = GREEN_LIGHT, TextTransparency = 0.36, ZIndex = 4 }, codeBgHolder)
 
 local CODE_SNIPPETS = {
 	"local Players = game:GetService('Players')",
 	"local RunService = game:GetService('RunService')",
-	"function buildPulsarRig() return createTenRingPulsar() end",
-	"function buildCrownRig() return attachRoyalJewels() end",
-	"for idx = 1, 32 do updateCrownBand(idx, os.clock()) end",
+	"function buildPulsarRig() return createLargeTenRingPulsar() end",
+	"function buildCrownRig() return attachBeveledRoyalCrown() end",
+	"for idx = 1, 36 do updateCrownBand(idx, os.clock()) end",
 	"syncAuraAndCrownForAllUsers(localPlayer)",
 	"[AURA-HUB] green_flicker_bus -> ACTIVE",
-	"[PULSAR-CORE] inner_halo = 235,95,255 | LOCKED",
-	"[CROWN-SYS] prongs = 12 | halo = ACTIVE",
+	"[PULSAR-CORE] default_scale = LARGE | LOCKED",
+	"[CROWN-SYS] prongs = 12 | bezels = ROYAL_METALLIC",
 	"[CODE-STREAM] buffer_addr = 0x00F8A4 | SLOW_STREAM",
 }
 
@@ -737,7 +798,7 @@ do
 
 	makeAuraStepperCard(auraPage, 56, "SPEED", "Range: 2 - 15", 2, 15, function() return auraState.orbitalSpeed end, function(v) auraState.orbitalSpeed = v end)
 	makeAuraStepperCard(auraPage, 114, "HEARTBEAT", "Range: 2 - 15", 2, 15, function() return auraState.heartbeat end, function(v) auraState.heartbeat = v end)
-	makeAuraStepperCard(auraPage, 172, "AURA SIZE", "Normal: 4 | Range: 2 - 15", 2, 15, function() return auraState.auraSize end, function(v) auraState.auraSize = v end)
+	makeAuraStepperCard(auraPage, 172, "AURA SIZE", "Normal: 4 (Large) | Range: 2 - 15", 2, 15, function() return auraState.auraSize end, function(v) auraState.auraSize = v end)
 	makeAuraStepperCard(auraPage, 230, "CLOSE / FAR", "Range: 2 (Close) - 20 (Far)", 2, 20, function() return auraState.distance end, function(v) auraState.distance = v end)
 
 	local auraPosCard = makeCtrl("Frame", { Size = UDim2.new(1, -12, 0, 48), Position = UDim2.fromOffset(6, 288), BackgroundColor3 = BG_PANEL, BorderSizePixel = 0 }, auraPage)
